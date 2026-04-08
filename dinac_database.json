@@ -1,0 +1,301 @@
+{
+  "manifests": [
+    {
+      "id": "mft-1775676099158",
+      "flight": "CM291",
+      "date": "2026-04-07",
+      "code": "MFT-COPA-FULL"
+    },
+    {
+      "id": "mft-1775676357725",
+      "flight": "CM291",
+      "date": "2026-04-07",
+      "code": "MFT-COPA-ASU-229"
+    },
+    {
+      "id": "mft-1775679316652",
+      "flight": "CM291",
+      "date": "2026-04-08",
+      "code": "MFT-COPA-229"
+    },
+    {
+      "id": "mft-1775679410878",
+      "flight": "CM15",
+      "date": "2026-04-08",
+      "code": "MFT-4270"
+    },
+    {
+      "id": "mft-1775679597698",
+      "flight": "CM291",
+      "date": "2026-04-08",
+      "code": "MFT-ASU-NEW"
+    },
+    {
+      "id": "mft-1775679630747",
+      "flight": "CM291",
+      "date": "2026-04-08",
+      "code": "MFT-ASU-NEW"
+    }
+  ],
+  "cargo": [
+    {
+      "id": "ext-1-1775676097312",
+      "mawb": "230-65114901",
+      "consignee": "SENDIT PARAGUAY",
+      "weight": "26.9",
+      "status": "OUT",
+      "arrivalDate": "2026-04-07",
+      "manifestId": "mft-1775676099158",
+      "dispatchDate": "2026-04-08T19:29:39.402Z"
+    },
+    {
+      "id": "ext-2-1775676097312",
+      "mawb": "230-65114902",
+      "consignee": "LOGISTICA EXPRESS S.A.",
+      "weight": "27.2",
+      "status": "IN",
+      "arrivalDate": "2026-04-07",
+      "manifestId": "mft-1775676099158"
+    },
+    {
+      "id": "ext-3-1775676097312",
+      "mawb": "230-65114903",
+      "consignee": "SENDIT PARAGUAY",
+      "weight": "34.5",
+      "status": "OUT",
+      "arrivalDate": "2026-04-07",
+      "manifestId": "mft-1775676099158",
+      "dispatchDate": "2026-04-08T19:29:41.690Z"
+    },
+    {
+      "id": "ext-4-1775676097312",
+      "mawb": "230-65114904",
+      "consignee": "LOGISTICA EXPRESS S.A.",
+      "weight": "4.9",
+      "status": "OUT",
+      "arrivalDate": "2026-04-07",
+      "manifestId": "mft-1775676099158",
+      "dispatchDate": "2026-04-08T19:29:40.842Z"
+    },
+    {
+      "id": "ext-5-1775676097312",
+      "mawb": "230-65114905",
+      "consignee": "SENDIT PARAGUAY",
+      "weight": "33.7",
+      "status": "IN",
+      "arrivalDate": "2026-04-07",
+      "manifestId": "mft-1775676099158"
+    },
+    {
+      "id": "ext-6-1775676097312",
+      "mawb": "230-65114906",
+      "consignee": "LOGISTICA EXPRESS S.A.",
+      "weight": "16.9",
+      "status": "IN",
+      "arrivalDate": "2026-04-07",
+      "manifestId": "mft-1775676099158"
+    },
+    {
+      "id": "ext-7-1775676097312",
+      "mawb": "230-65114907",
+      "consignee": "SENDIT PARAGUAY",
+      "weight": "24.2",
+      "status": "IN",
+      "arrivalDate": "2026-04-07",
+      "manifestId": "mft-1775676099158"
+    },
+    {
+      "id": "ext-8-1775676097312",
+      "mawb": "230-65114908",
+      "consignee": "LOGISTICA EXPRESS S.A.",
+      "weight": "25.1",
+      "status": "IN",
+      "arrivalDate": "2026-04-07",
+      "manifestId": "mft-1775676099158"
+    },
+    {
+      "id": "ext-9-1775676097312",
+      "mawb": "230-65114909",
+      "consignee": "SENDIT PARAGUAY",
+      "weight": "33.2",
+      "status": "IN",
+      "arrivalDate": "2026-04-07",
+      "manifestId": "mft-1775676099158"
+    },
+    {
+      "id": "ext-10-1775676097312",
+      "mawb": "230-65114910",
+      "consignee": "LOGISTICA EXPRESS S.A.",
+      "weight": "2.3",
+      "status": "IN",
+      "arrivalDate": "2026-04-07",
+      "manifestId": "mft-1775676099158"
+    },
+    {
+      "id": "ext-11-1775676097312",
+      "mawb": "230-65114911",
+      "consignee": "SENDIT PARAGUAY",
+      "weight": "25.5",
+      "status": "IN",
+      "arrivalDate": "2026-04-07",
+      "manifestId": "mft-1775676099158"
+    },
+    {
+      "id": "ext-12-1775676097312",
+      "mawb": "230-65114912",
+      "consignee": "LOGISTICA EXPRESS S.A.",
+      "weight": "31.6",
+      "status": "IN",
+      "arrivalDate": "2026-04-07",
+      "manifestId": "mft-1775676099158"
+    },
+    {
+      "id": "ext-13-1775676097312",
+      "mawb": "230-65114913",
+      "consignee": "SENDIT PARAGUAY",
+      "weight": "17.0",
+      "status": "IN",
+      "arrivalDate": "2026-04-07",
+      "manifestId": "mft-1775676099158"
+    },
+    {
+      "id": "ext-14-1775676097312",
+      "mawb": "230-65114914",
+      "consignee": "LOGISTICA EXPRESS S.A.",
+      "weight": "35.3",
+      "status": "IN",
+      "arrivalDate": "2026-04-07",
+      "manifestId": "mft-1775676099158"
+    },
+    {
+      "id": "ext-15-1775676097312",
+      "mawb": "230-65114915",
+      "consignee": "SENDIT PARAGUAY",
+      "weight": "19.4",
+      "status": "IN",
+      "arrivalDate": "2026-04-07",
+      "manifestId": "mft-1775676099158"
+    },
+    {
+      "id": "exact-1-1775676354755",
+      "mawb": "230-65114954",
+      "consignee": "SENDIT SA RUC 80078769-2",
+      "weight": "3.0",
+      "status": "IN",
+      "arrivalDate": "2026-04-07",
+      "manifestId": "mft-1775676357725"
+    },
+    {
+      "id": "exact-2-1775676354755",
+      "mawb": "230-22441155",
+      "consignee": "GLOBAL CARGO S.A.",
+      "weight": "125.4",
+      "status": "IN",
+      "arrivalDate": "2026-04-07",
+      "manifestId": "mft-1775676357725"
+    },
+    {
+      "id": "exact-3-1775676354755",
+      "mawb": "230-88776632",
+      "consignee": "SUDAMERIPOT S.A.",
+      "weight": "48.2",
+      "status": "IN",
+      "arrivalDate": "2026-04-07",
+      "manifestId": "mft-1775676357725"
+    },
+    {
+      "id": "exact-4-1775676354755",
+      "mawb": "230-99110022",
+      "consignee": "DISTRIBUIDORA DEL PARAGUAY",
+      "weight": "15.0",
+      "status": "IN",
+      "arrivalDate": "2026-04-07",
+      "manifestId": "mft-1775676357725"
+    },
+    {
+      "id": "crg-1775679351926",
+      "manifestId": "mft-1775676099158",
+      "arrivalDate": "2026-04-08",
+      "arrivalTime": "17:15",
+      "mawb": "123456789",
+      "pieces": "1",
+      "consignee": "kkk",
+      "weight": "125",
+      "status": "IN"
+    },
+    {
+      "id": "gen-1775679408569-0",
+      "mawb": "230-17072748",
+      "consignee": "GENERADO POR IA",
+      "pieces": "1/1",
+      "weight": "25.0",
+      "status": "IN",
+      "arrivalDate": "2026-04-08",
+      "arrivalTime": "17:16",
+      "manifestId": "mft-1775679410878"
+    },
+    {
+      "id": "gen-1775679408569-1",
+      "mawb": "230-56784594",
+      "consignee": "GENERADO POR IA",
+      "pieces": "1/1",
+      "weight": "25.0",
+      "status": "IN",
+      "arrivalDate": "2026-04-08",
+      "arrivalTime": "17:16",
+      "manifestId": "mft-1775679410878"
+    },
+    {
+      "id": "gen-1775679408569-2",
+      "mawb": "230-81780243",
+      "consignee": "GENERADO POR IA",
+      "pieces": "1/1",
+      "weight": "25.0",
+      "status": "IN",
+      "arrivalDate": "2026-04-08",
+      "arrivalTime": "17:16",
+      "manifestId": "mft-1775679410878"
+    },
+    {
+      "id": "img-1775679595065",
+      "mawb": "230-65114954",
+      "consignee": "SENDIT SA RUC 80078769-2",
+      "pieces": "1/1",
+      "weight": "3.0",
+      "status": "IN",
+      "arrivalDate": "2026-04-08",
+      "arrivalTime": "17:19",
+      "panel": "LOCAL",
+      "manifestId": "mft-1775679597698"
+    },
+    {
+      "id": "img-1775679627494",
+      "mawb": "230-65114954",
+      "consignee": "SENDIT SA RUC 80078769-2",
+      "pieces": "1/1",
+      "weight": "3.0",
+      "status": "IN",
+      "arrivalDate": "2026-04-08",
+      "arrivalTime": "17:20",
+      "panel": "LOCAL",
+      "manifestId": "mft-1775679630747"
+    }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "password": "dinac2026",
+      "role": "admin"
+    },
+    {
+      "username": "empleado",
+      "password": "dinac123",
+      "role": "employee"
+    },
+    {
+      "username": "Adrian Benitez",
+      "password": "123456",
+      "role": "employee"
+    }
+  ]
+}

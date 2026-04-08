@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DINAC | Gestión de Carga</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-overlay">
+        <div class="login-box">
+            <div class="logo" style="justify-content: center; margin-bottom: 1.5rem;">
+                <div class="logo-icon"><i data-lucide="plane"></i></div>
+                <div class="logo-text"><h1 style="color:var(--text-main)">DINAC</h1><p>Acceso al Sistema</p></div>
+            </div>
+            
+            <div class="role-tabs" style="display:flex; gap:0.5rem; margin-bottom:1.5rem;">
+                <button type="button" class="role-tab active" data-role="admin" style="flex:1; padding:0.5rem; border:none; background:var(--bg-cold); border-radius:var(--radius); cursor:pointer;">Administrador</button>
+                <button type="button" class="role-tab" data-role="employee" style="flex:1; padding:0.5rem; border:none; background:transparent; color:var(--text-muted); cursor:pointer;">Empleado</button>
+            </div>
+
+            <form id="login-form">
+                <div class="form-group"><label>Usuario</label><input type="text" id="login-user" required placeholder="Ingresar usuario"></div>
+                <div class="form-group"><label>Contraseña</label><input type="password" id="login-pass" required placeholder="••••••••"></div>
+                <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1.5rem; justify-content:center;">Iniciar Sesión</button>
+                <p id="login-error" class="hidden" style="color:var(--danger); font-size:0.8rem; margin-top:1rem; text-align:center;">Acceso denegado para este rol</p>
+            </form>
+        </div>
+    </div>
+
+    <div class="app-container hidden" id="app-main">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"><i data-lucide="plane"></i></div>
+                    <div class="logo-text"><h1>DINAC</h1><p id="user-role-display">Carga Aérea</p></div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-view="dashboard"><i data-lucide="layout-dashboard"></i><span>Panel</span></li>
+                    <li class="nav-item" data-view="inventory"><i data-lucide="box"></i><span>Inventario</span></li>
+                    <li class="nav-item" data-view="guides"><i data-lucide="files"></i><span>Guías</span></li>
+                    <li class="nav-item" data-view="manifests"><i data-lucide="file-text"></i><span>Manifiestos</span></li>
+                    <li class="nav-item" data-view="dispatch"><i data-lucide="truck"></i><span>Salidas</span></li>
+                    <li class="nav-item admin-only hidden" data-view="users"><i data-lucide="users"></i><span>Usuarios</span></li>
+                    <li class="nav-item" data-view="sgd"><i data-lucide="database"></i><span>Portal SGD</span></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="btn-logout" class="btn btn-outline" style="width:100%; border-color:rgba(255,255,255,0.1); color:white;"><i data-lucide="log-out"></i><span>Salir</span></button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="view-title"><h2 id="current-view-name">Panel</h2></div>
+                <div class="top-bar-actions">
+                    <button id="btn-add-manifest" class="btn btn-secondary"><i data-lucide="file-plus"></i><span>MFT</span></button>
+                    <button id="btn-add-cargo" class="btn btn-primary"><i data-lucide="plus"></i><span>Guía</span></button>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                <section id="view-dashboard" class="view">
+                    <div class="stats-grid">
+                        <div class="stat-card" onclick="document.querySelector('[data-view=inventory]').click()"><div class="stat-info"><span>En Depósito</span><h3 id="stat-total-cargo">0</h3></div><div class="stat-icon blue"><i data-lucide="boxes"></i></div></div>
+                        <div class="stat-card" onclick="document.querySelector('[data-view=manifests]').click()"><div class="stat-info"><span>Manifiestos</span><h3 id="stat-total-manifests">0</h3></div><div class="stat-icon purple"><i data-lucide="file-digit"></i></div></div>
+                        <div class="stat-card" onclick="document.querySelector('[data-view=dispatch]').click()"><div class="stat-info"><span>Salidas</span><h3 id="stat-total-dispatched">0</h3></div><div class="stat-icon green"><i data-lucide="truck"></i></div></div>
+                    </div>
+                </section>
+
+                <section id="view-inventory" class="view hidden">
+                    <div class="table-container">
+                        <div class="table-actions">
+                            <div class="search-box"><i data-lucide="search"></i><input type="text" id="inventory-search" placeholder="Filtrar Inventario..."></div>
+                            <button id="btn-export-excel" class="btn btn-secondary"><i data-lucide="download"></i><span>Excel</span></button>
+                        </div>
+                        <table class="data-table"><thead><tr><th>Fecha</th><th>MAWB</th><th>Consignatario</th><th>Peso</th><th>Días</th><th>Acción</th></tr></thead><tbody id="inventory-table-body"></tbody></table>
+                    </div>
+                </section>
+
+                <section id="view-guides" class="view hidden">
+                    <div class="table-container">
+                        <div class="table-actions"><div class="search-box"><i data-lucide="search"></i><input type="text" id="guides-search" placeholder="Filtrar Guías..."></div></div>
+                        <table class="data-table"><thead><tr><th>AWB</th><th>MFT</th><th>Peso</th><th>Consignatario</th><th>Estado</th></tr></thead><tbody id="guides-table-body"></tbody></table>
+                    </div>
+                </section>
+
+                <section id="view-manifests" class="view hidden">
+                    <div class="table-container">
+                        <div class="table-actions" style="display:flex; justify-content:space-between; align-items:center;">
+                            <div class="search-box"><i data-lucide="search"></i><input type="text" id="manifest-search" placeholder="Filtrar MFT..."></div>
+                            <label class="btn btn-outline btn-sm" style="cursor: pointer; margin-left: auto;">
+                                <i data-lucide="file-spreadsheet"></i> <span>Importar SGD (Excel)</span>
+                                <input type="file" id="import-sgd-file" hidden accept=".xlsx, .xls, .csv">
+                            </label>
+                        </div>
+                        <table class="data-table"><thead><tr><th>Fecha</th><th>Operador</th><th>Código</th><th>Guías</th><th>Acción</th></tr></thead><tbody id="manifests-table-body"></tbody></table>
+                    </div>
+                </section>
+
+                <section id="view-dispatch" class="view hidden">
+                    <div class="table-container">
+                        <table class="data-table"><thead><tr><th>Fecha Salida</th><th>MAWB</th><th>Consignatario</th><th>Estado</th></tr></thead><tbody id="dispatch-table-body"></tbody></table>
+                    </div>
+                </section>
+
+                <!-- Admin Section: Users -->
+                <section id="view-users" class="view hidden admin-only">
+                    <div class="table-container">
+                        <div class="table-actions"><h3>Gestión de Usuarios</h3><button id="btn-create-user" class="btn btn-primary"><i data-lucide="user-plus"></i><span>Añadir</span></button></div>
+                        <table class="data-table"><thead><tr><th>Usuario</th><th>Rol</th><th>Acciones</th></tr></thead><tbody id="users-table-body"></tbody></table>
+                    </div>
+                </section>
+
+                <!-- SGD Portal View -->
+                <section id="view-sgd" class="view hidden" style="height: calc(100vh - 120px); display: flex; flex-direction: column;">
+                    <div class="card" style="padding: 0.75rem 1.5rem; margin-bottom: 0.5rem; display:flex; justify-content:space-between; align-items:center; border: 1px solid var(--border-color); border-radius: 8px; flex-shrink: 0;">
+                        <div>
+                            <h3 style="font-family: 'Outfit'; font-size: 1rem;">Portal Oficial SGD DINAC</h3>
+                        </div>
+                        <div style="display:flex; gap: 8px;">
+                            <button class="btn btn-outline btn-sm" onclick="document.getElementById('sgd-iframe').src='https://sgd.dinac.gov.py:3030/Login.aspx?ReturnUrl=%2f'"><i data-lucide="refresh-cw"></i></button>
+                            <button class="btn btn-primary btn-sm" onclick="window.open('https://sgd.dinac.gov.py:3030/Login.aspx?ReturnUrl=%2f', 'SGD_DINAC', 'width=1200,height=800')">
+                                <i data-lucide="external-link"></i> <span>Pantalla Completa</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div style="flex: 1; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-color); background: white;">
+                        <iframe id="sgd-iframe" src="https://sgd.dinac.gov.py:3030/Login.aspx?ReturnUrl=%2f" style="width: 100%; height: 100%; border: none;" allow="clipboard-read; clipboard-write"></iframe>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Modals -->
+        <div id="modal-cargo" class="modal">
+            <div class="modal-content">
+                <div class="modal-header"><h2 id="modal-cargo-title">Registrar Guía</h2><button class="btn-close">&times;</button></div>
+                <form id="form-cargo">
+                    <div class="image-upload-grid">
+                        <label class="image-input-container"><div class="image-preview-slot" id="slot-guia"><i data-lucide="file-text"></i><input type="file" id="img-guia" hidden accept="image/*"></div><span class="slot-label">Guía</span></label>
+                        <label class="image-input-container"><div class="image-preview-slot" id="slot-peso"><i data-lucide="gauge"></i><input type="file" id="img-peso" hidden accept="image/*"></div><span class="slot-label">Báscula</span></label>
+                        <label class="image-input-container"><div class="image-preview-slot" id="slot-bulto"><i data-lucide="package"></i><input type="file" id="img-bulto" hidden accept="image/*"></div><span class="slot-label">Bulto</span></label>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group"><label>Manifiesto</label><select id="manifest-select" required></select></div>
+                        <div class="form-group"><label>AWB#</label><input type="text" id="mawb" required></div>
+                        <div class="form-group"><label>Bultos (Pcs)</label><input type="text" id="pieces" required placeholder="1/1"></div>
+                        <div class="form-group"><label>Fecha Ingreso</label><input type="date" id="arrival-date" required></div>
+                        <div class="form-group"><label>Hora Ingreso</label><input type="time" id="arrival-time" required></div>
+                        <div class="form-group"><label>Consignatario</label><input type="text" id="consignee" required></div>
+                        <div class="form-group"><label>Peso (KGS)</label><input type="number" id="weight" step="0.1" required></div>
+                    </div>
+                    <div class="modal-footer"><button type="button" class="btn btn-secondary btn-cancel">Cancelar</button><button type="submit" class="btn btn-primary" id="btn-save-cargo">Guardar</button></div>
+                </form>
+            </div>
+        </div>
+
+        <div id="modal-manifest" class="modal">
+            <div class="modal-content">
+                <div class="modal-header"><h2 id="modal-manifest-title">Nuevo Manifiesto</h2><button class="btn-close">&times;</button></div>
+                <form id="form-manifest">
+                    <div class="ocr-section">
+                        <label class="drop-zone" id="drop-zone-manifest">
+                            <i data-lucide="upload-cloud"></i>
+                            <span>Arrastra aquí tu Foto o PDF</span>
+                            <p style="font-size:0.7rem; color:var(--text-muted); margin-top:0.5rem;">O haz clic para seleccionar</p>
+                            <input type="file" id="ocr-upload-manifest" hidden accept="image/*,.pdf">
+                        </label>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Operador / Aerolínea</label>
+                            <select id="flight-operator" required>
+                                <option value="" disabled selected>Seleccionar Operador</option>
+                                <option value="Copa Airlines Cargo">Copa Airlines Cargo</option>
+                                <option value="LATAM Cargo">LATAM Cargo</option>
+                                <option value="Avianca Cargo">Avianca Cargo</option>
+                                <option value="Air Europa Cargo">Air Europa Cargo</option>
+                                <option value="Paranair">Paranair</option>
+                                <option value="Aerolineas Argentinas">Aerolineas Argentinas</option>
+                                <option value="GOL Linhas Aereas">GOL Linhas Aereas</option>
+                                <option value="Iberia">Iberia</option>
+                                <option value="JetSMART">JetSMART</option>
+                                <option value="Boliviana de Aviación">Boliviana de Aviación (BoA)</option>
+                                <option value="DHL Aviation">DHL Aviation</option>
+                                <option value="Atlas Air">Atlas Air</option>
+                                <option value="Solar Cargo">Solar Cargo</option>
+                                <option value="Qatar Airways Cargo">Qatar Airways Cargo</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>N° de Vuelo</label><input type="text" id="flight-num" required placeholder="Ej: CM291"></div>
+                        <div class="form-group"><label>Fecha</label><input type="date" id="manifest-date" required></div>
+                        <div class="form-group full-width"><label>Código de Manifiesto</label><input type="text" id="manifest-code" required placeholder="Ej: MFT-229-ASU"></div>
+                    </div>
+                    <div class="modal-footer"><button type="button" class="btn btn-secondary btn-cancel">Cancelar</button><button type="submit" class="btn btn-primary" id="btn-save-manifest">Crear</button></div>
+                </form>
+            </div>
+        </div>
+
+        <div id="modal-user" class="modal">
+            <div class="modal-content">
+                <div class="modal-header"><h2>Añadir Usuario</h2><button class="btn-close">&times;</button></div>
+                <form id="form-user">
+                    <div class="form-grid">
+                        <div class="form-group"><label>Nombre de Usuario</label><input type="text" id="new-username" required></div>
+                        <div class="form-group"><label>Contraseña</label><input type="password" id="new-password" required></div>
+                        <div class="form-group full-width"><label>Rol</label><select id="new-role"><option value="employee">Empleado</option><option value="admin">Administrador</option></select></div>
+                    </div>
+                    <div class="modal-footer"><button type="button" class="btn btn-secondary btn-cancel">Cancelar</button><button type="submit" class="btn btn-primary">Crear Usuario</button></div>
+                </form>
+            </div>
+        </div>
+
+        <div id="modal-details" class="modal">
+            <div class="modal-content" style="max-width: 900px;">
+                <div class="modal-header"><div><h2 id="details-manifest-code">Detalles</h2><p id="details-manifest-info" class="text-muted"></p></div><button class="btn-close">&times;</button></div>
+                <div class="details-body" style="padding:1.5rem;"><table class="data-table"><thead><tr><th>MAWB</th><th>Peso (kg)</th><th>Consignatario</th><th>Estado</th></tr></thead><tbody id="details-table-body"></tbody></table></div>
+            </div>
+        </div>
+    </div>
+    <script src="https://unpkg.com/tesseract.js@v4.0.1/dist/tesseract.min.js"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
